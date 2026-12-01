@@ -3,7 +3,7 @@ import pandas as pd
 import datetime
 from dateutil.relativedelta import relativedelta
 import pypandoc
-import subprocess
+from weasyprint import HTML
 
 import smtplib
 from email.mime.multipart import MIMEMultipart
@@ -89,8 +89,8 @@ San Francisco, CA 94110
         outputfile=html_path
     )
 
-    # Convert Markdown to PDF
-    subprocess.run(['wkhtmltopdf', '--enable-local-file-access', html_path, pdf_path])
+    # Convert HTML to PDF
+    HTML(filename=html_path).write_pdf(pdf_path)
     print(f"PDF generated: {pdf_path}")
 
     os.remove(md_path)
